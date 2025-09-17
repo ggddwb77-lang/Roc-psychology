@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高敏感（HSP）人格完整版测试 - Roc心理原创</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        :root { --primary-color: #87CEEB; --secondary-color: #E6E6FA; --background-color: #F0F8FF; --text-color: #4682B4; --card-bg-color: #FFFFFF; --font-family: 'Noto Sans SC', sans-serif; --low-color: #90EE90; --medium-color: #FFD700; --high-color: #FFA07A; }
+        body { font-family: var(--font-family); background-color: var(--background-color); color: var(--text-color); margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+        .quiz-container { background-color: var(--card-bg-color); border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); width: 100%; max-width: 420px; overflow: hidden; display: flex; flex-direction: column; }
+        .quiz-header, .quiz-footer { padding: 15px 25px; font-size: 12px; color: #aaa; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+        .quiz-header { border-bottom: 1px solid #f0f0f0; } .quiz-footer { border-top: 1px solid #f0f0f0; text-align: center; justify-content: center; } .quiz-brand { font-weight: 500; color: #999; } .quiz-main { padding: 30px 25px; flex-grow: 1; }
+        #start-screen h1 { text-align: center; color: var(--text-color); font-size: 24px; font-weight: 700; margin-top: 0; margin-bottom: 15px; }
+        #start-screen .subtitle { text-align: center; font-size: 14px; color: #888; margin-bottom: 30px; } #start-screen p { font-size: 15px; line-height: 1.8; text-align: justify; }
+        .btn { display: block; width: 100%; padding: 15px; font-size: 16px; font-weight: 500; color: white; background: linear-gradient(45deg, var(--secondary-color), var(--primary-color)); border: none; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(135, 206, 235, 0.4); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(135, 206, 235, 0.5); }
+        #start-screen, #result-screen { animation: fadeIn 0.5s ease; } #question-screen { display: none; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        #progress-bar-container { width: 100%; background-color: #eee; border-radius: 5px; margin-bottom: 25px; }
+        #progress-bar { width: 0%; height: 10px; background: linear-gradient(45deg, var(--secondary-color), var(--primary-color)); border-radius: 5px; transition: width 0.4s ease; }
+        .question-text { font-size: 18px; font-weight: 500; margin-bottom: 25px; line-height: 1.6; }
+        .options-container ul { list-style-type: none; padding: 0; margin: 0; } .options-container li { margin-bottom: 15px; }
+        .options-container label { display: block; padding: 15px 20px; background-color: #f9f9f9; border: 1px solid #eee; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; font-size: 15px; }
+        .options-container input[type="radio"] { display: none; }
+        .options-container input[type="radio"]:checked + label { background-color: var(--background-color); border-color: var(--primary-color); color: var(--text-color); font-weight: 500; box-shadow: 0 4px 10px rgba(135, 206, 235, 0.2); }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 30px; }
+        .nav-btn { padding: 10px 25px; font-size: 15px; border: 1px solid #ddd; background-color: #fff; color: #888; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; }
+        .nav-btn:hover { background-color: #f5f5f5; border-color: #ccc; } .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .nav-btn.next { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+        .nav-btn.next:hover { background-color: #6495ED; border-color: #6495ED; }
+        #result-screen { text-align: center; } .result-title { font-size: 24px; font-weight: 700; margin: 0 0 20px 0; }
+        .charts-container { display: grid; grid-template-columns: 1fr; gap: 25px; margin-bottom: 25px; }
+        .chart-card { background-color: #F0F8FF; border: 1px solid #E6E6FA; border-radius: 15px; padding: 20px; }
+        .chart-card h3 { font-size: 16px; margin: 0 0 15px 0; font-weight: 500; color: #777; }
+        .gauge-container { position: relative; width: 100%; max-width: 250px; margin: 0 auto; } .gauge-svg { width: 100%; height: auto; }
+        .gauge-bg { fill: none; stroke: #eee; stroke-width: 16; } .gauge-arc { fill: none; stroke-width: 16; stroke-linecap: round; transition: stroke 1s ease, stroke-dashoffset 1s ease-out; }
+        .gauge-needle { fill: var(--text-color); transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55); transform-origin: center; }
+        .gauge-text { font-size: 28px; font-weight: 700; fill: var(--text-color); }
+        .radar-svg { width: 100%; height: auto; } .radar-grid { stroke: #e0e0e0; stroke-width: 1; }
+        .radar-labels { font-size: 12px; fill: #666; font-weight: 400; } .radar-area { fill: var(--primary-color); fill-opacity: 0.6; stroke: var(--primary-color); stroke-width: 2; transition: all 1s ease-out;}
+        .result-card { background-color: var(--background-color); border: none; border-radius: 15px; padding: 25px; text-align: justify; margin-bottom: 30px; }
+        .result-card h3 { text-align: center; color: var(--text-color); font-size: 18px; font-weight: 700; margin: 0 0 15px 0; }
+        .result-card p { font-size: 15px; line-height: 1.9; margin: 0; }
+        .result-card .sub-section { margin-top: 15px; } .result-card .sub-section h5 { text-align: left; font-size: 15px; color: var(--text-color); margin: 0 0 8px 0; }
+        .action-guide { margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--secondary-color); }
+        .action-guide h4 { font-size: 16px; color: var(--text-color); font-weight: 700; margin-bottom: 10px; text-align: left; }
+        .final-prompt { margin-top: 20px; font-style: italic; color: #888; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header"><span class="quiz-brand">Roc心理原创</span><span class="disclaimer">本测试非专业诊断，仅供参考</span></div>
+        <div class="quiz-main">
+            <div id="start-screen">
+                <h1>高敏感（HSP）人格完整版测试</h1><p class="subtitle">40道题，深度解读你的“超能力”说明书</p>
+                <p>这份完整版测试将通过40个精心设计的场景化问题，深入探索你高敏感特质的四大核心维度：深度加工、共情能力、感官敏锐和易受刺激。完成测试，你将获得一份详尽、赋能的个人报告与“能量守护”指南，助你真正理解并善用这份独特的天赋。</p><br>
+                <button class="btn" onclick="startQuiz()">开启我的天赋探索之旅</button>
+            </div>
+            <div id="question-screen">
+                <div id="progress-bar-container"><div id="progress-bar"></div></div>
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container"><ul id="options-ul"></ul></div>
+                <div class="nav-buttons">
+                    <button class="nav-btn prev" id="prev-btn" onclick="prevQuestion()">上一题</button>
+                    <button class="nav-btn next" id="next-btn" onclick="nextQuestion()">下一题</button>
+                </div>
+            </div>
+            <div id="result-screen" style="display: none;"></div>
+        </div>
+        <div class="quiz-footer"><span>© 2025 《Roc心理》原创出品</span></div>
+    </div>
+
+    <script>
+        const questions = [
+            // D: 深度加工 1-10
+            { question: "在做决定前，你是否会反复思考每一种可能性及其深远影响？", dimension: "processing", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "一场对话结束后，你是否会长时间在脑海里“复盘”？", dimension: "processing", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否对生命的意义、宇宙等哲学性问题有浓厚的兴趣并经常思考？", dimension: "processing", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否善于发现事物之间的内在联系和模式，而别人却看不到？", dimension: "processing", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "当你学习新知识时，你是否倾向于彻底理解其底层逻辑，而不仅仅是记住表面？", dimension: "processing", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否拥有一个丰富而复杂的内心世界，常常沉浸在自己的思绪和想象中？", dimension: "processing", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "在接收一项新任务时，你是否会预先设想所有可能遇到的困难？", dimension: "processing", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "别人无心的一句话，是否会引发你长时间的思考？", dimension: "processing", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否更喜欢有深度的、一对一的交谈，而非肤浅的闲聊？", dimension: "processing", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否常常在事后才反应过来“当时我应该那么说”，因为你需要时间来处理信息？", dimension: "processing", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            // O: 易受过度刺激 11-20
+            { question: "在忙碌了一天后，你是否极度渴望一个安静、独处的空间来“回血”？", dimension: "overstimulation", options: [{ text: "几乎不需要", points: 1 }, { text: "偶尔需要", points: 2 }, { text: "经常需要", points: 3 }, { text: "总是需要", points: 4 }] },
+            { question: "嘈杂、混乱的环境（如商场、派对）是否会让你感到难以承受、想要逃离？", dimension: "overstimulation", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "当需要在短时间内处理多项任务时，你是否会感到头昏脑涨、效率低下？", dimension: "overstimulation", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否会刻意避免观看含有暴力或惊悚内容的电影或电视节目？", dimension: "overstimulation", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "突如其来的巨大声响（如喇叭声、关门声）是否会让你受到很大的惊吓？", dimension: "overstimulation", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "长时间处于强光或闪烁的灯光下，是否会让你感到不适或疲惫？", dimension: "overstimulation", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否很容易因为饥饿而变得烦躁、难以集中注意力？", dimension: "overstimulation", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "当生活发生较大变化时（如搬家、换工作），你是否需要很长时间来适应？", dimension: "overstimulation", options: [{ text: "几乎不需要", points: 1 }, { text: "偶尔需要", points: 2 }, { text: "经常需要", points: 3 }, { text: "总是需要", points: 4 }] },
+            { question: "你是否对咖啡因等刺激性物质的反应比一般人更强烈？", dimension: "overstimulation", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "是的，很明显", points: 4 }] },
+            { question: "当被很多人同时关注时，你是否会感到紧张，表现失常？", dimension: "overstimulation", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            // E: 情绪反应&共情力 21-30
+            { question: "你是否很容易被艺术或音乐作品深深打动，甚至热泪盈眶？", dimension: "empathy", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否对他人的情绪（如喜悦、悲伤）感同身受，仿佛是自己的一样？", dimension: "empathy", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否很容易因他人的困境而感到揪心，并有强烈的帮助欲望？", dimension: "empathy", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否非常在意他人的评价，一句无心的批评会让你难过很久？", dimension: "empathy", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否能敏锐地察觉到一个房间里的气氛或人际间的微妙张力？", dimension: "empathy", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你的情绪体验是否比别人更“极端”，无论是快乐还是悲伤都非常深刻？", dimension: "empathy", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "是的，非常深刻", points: 4 }] },
+            { question: "你是否常常因为责任感过强而承担了本不属于你的情绪负担？", dimension: "empathy", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "动物的痛苦是否也会让你感到非常难过？", dimension: "empathy", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否曾被人评价为“过于敏感”或“玻璃心”？", dimension: "empathy", options: [{ text: "几乎没有", points: 1 }, { text: "偶尔有过", points: 2 }, { text: "经常有人说", points: 3 }, { text: "总是被人这么说", points: 4 }] },
+            { question: "美好的事物（如美丽的风景、善良的行为）是否能轻易地让你感到幸福和满足？", dimension: "empathy", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            // S: 感官敏锐 31-40
+            { question: "周围环境的微小变化（如调整家具位置、换了新香薰），你是否总能第一个注意到？", dimension: "subtlety", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否对某些布料的质感（如羊毛的刺痒感）特别敏感？", dimension: "subtlety", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否能闻到一些别人闻不到的、很细微的气味？", dimension: "subtlety", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否对食物的口感和味道层次有非常细腻的辨别能力？", dimension: "subtlety", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "在安静的环境中，你是否会被一些微弱的、持续的声音（如时钟滴答声、电器嗡嗡声）所干扰？", dimension: "subtlety", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "你是否能从一个人的语调、眼神等非语言信息中，捕捉到他真实的情绪状态？", dimension: "subtlety", options: [{ text: "几乎不能", points: 1 }, { text: "偶尔能", points: 2 }, { text: "经常能", points: 3 }, { text: "总能，非常准", points: 4 }] },
+            { question: "你是否对疼痛的感受比一般人更敏感？", dimension: "subtlety", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "是的，非常敏感", points: 4 }] },
+            { question: "你是否很注重生活环境的细节，例如灯光的色温、物品的摆放？", dimension: "subtlety", options: [{ text: "几乎不", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+            { question: "对于他人的虚伪或言不由衷，你是否有很强的“第六感”？", dimension: "subtlety", options: [{ text: "几乎没有", points: 1 }, { text: "偶尔有", points: 2 }, { text: "经常有", points: 3 }, { text: "总能感觉到", points: 4 }] },
+            { question: "你是否能感受到大自然中细微的美，如一片叶子的脉络、光影的变化？", dimension: "subtlety", options: [{ text: "几乎不会", points: 1 }, { text: "偶尔会", points: 2 }, { text: "经常会", points: 3 }, { text: "总是如此", points: 4 }] },
+        ];
+        
+        let currentQuestionIndex = 0, userAnswers = new Array(questions.length).fill(null);
+        const [startScreen, questionScreen, resultScreen, questionText, optionsUl, prevBtn, nextBtn, progressBar] = ['start-screen', 'question-screen', 'result-screen', 'question-text', 'options-ul', 'prev-btn', 'next-btn', 'progress-bar'].map(id => document.getElementById(id));
+        
+        function startQuiz() { startScreen.style.display = 'none'; questionScreen.style.display = 'block'; showQuestion(0); }
+        function showQuestion(index) {
+            const q = questions[index]; questionText.textContent = `${index + 1}. ${q.question}`; optionsUl.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<input type="radio" name="option" id="option${i}" value="${opt.points}" onchange="userAnswers[${index}]=parseInt(this.value); updateNextButtonState();" ${userAnswers[index]==opt.points ? 'checked' : ''}><label for="option${i}">${opt.text}</label>`;
+                optionsUl.appendChild(li);
+            });
+            updateProgressBar(); updateNavButtons(); updateNextButtonState();
+        }
+        function updateNextButtonState() { nextBtn.disabled = userAnswers[currentQuestionIndex] === null; }
+        function updateProgressBar() { progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`; }
+        function updateNavButtons() { prevBtn.style.display = currentQuestionIndex === 0 ? 'none' : 'inline-block'; nextBtn.textContent = currentQuestionIndex === questions.length - 1 ? '查看结果' : '下一题'; }
+        function nextQuestion() { if (userAnswers[currentQuestionIndex] !== null) currentQuestionIndex < questions.length - 1 ? showQuestion(++currentQuestionIndex) : showResult(); }
+        function prevQuestion() { if (currentQuestionIndex > 0) showQuestion(--currentQuestionIndex); }
+
+        function createGaugeChart(score, maxScore) {
+            const minScore = questions.length;
+            const percentage = (score - minScore) / (maxScore - minScore);
+            const angle = -90 + (percentage * 180);
+            let level;
+            if (percentage < 0.2) level = '极低'; else if (percentage < 0.4) level = '偏低'; else if (percentage < 0.6) level = '中等';
+            else if (percentage < 0.8) level = '偏高'; else level = '极高';
+            const color = percentage < 0.4 ? 'var(--low-color)' : percentage < 0.7 ? 'var(--medium-color)' : 'var(--high-color)';
+            const radius = 85, circumference = Math.PI * radius;
+            return `<div class="gauge-container"><svg class="gauge-svg" viewBox="0 0 200 115"><defs><linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--low-color)" /><stop offset="50%" stop-color="var(--medium-color)" /><stop offset="100%" stop-color="var(--high-color)" /></linearGradient></defs><path class="gauge-bg" d="M 15 100 A 85 85 0 0 1 185 100" style="stroke: #eee;"/><path class="gauge-arc" d="M 15 100 A 85 85 0 0 1 185 100" style="stroke: url(#gaugeGradient); stroke-dasharray: ${circumference}; stroke-dashoffset: ${circumference};"/><polygon class="gauge-needle" points="100,20 105,100 95,100" style="transform: rotate(${angle}deg);"/><circle cx="100" cy="100" r="8" fill="var(--text-color)"/><text class="gauge-text" x="100" y="90" text-anchor="middle" style="fill: ${color}; font-size: 24px;">${level}</text></svg></div>`;
+        }
+        
+        function createRadarChart(scores) {
+            const viewBoxSize = 280; const center = viewBoxSize / 2; const radius = viewBoxSize * 0.28; let points = '', grid = '';
+            const labels = Object.keys(scores); const numAxes = labels.length;
+            for (let i = 1; i <= 2; i++) {
+                let gridPoints = '';
+                for (let j = 0; j < numAxes; j++) { const angle = (j / numAxes) * 2 * Math.PI - Math.PI / 2; const r = radius * (i * 0.5); gridPoints += `${center + r * Math.cos(angle)},${center + r * Math.sin(angle)} `; }
+                grid += `<polygon class="radar-grid" fill="none" points="${gridPoints}"/>`;
+            }
+            for (let i = 0; i < numAxes; i++) {
+                const angle = (i / numAxes) * 2 * Math.PI - Math.PI / 2;
+                const score = (scores[labels[i]] || 0) / 100;
+                const x = center + radius * score * Math.cos(angle); const y = center + radius * score * Math.sin(angle);
+                points += `${x},${y} `;
+                grid += `<line class="radar-grid" x1="${center}" y1="${center}" x2="${center + radius * Math.cos(angle)}" y2="${center + radius * Math.sin(angle)}"/>`;
+                const labelRadius = radius + 35; const lx = center + labelRadius * Math.cos(angle); const ly = center + labelRadius * Math.sin(angle);
+                let anchor = 'middle';
+                if (angle > -Math.PI / 2 + 0.1 && angle < Math.PI / 2 - 0.1) { anchor = 'start'; }
+                else if (angle < -Math.PI / 2 - 0.1 || angle > Math.PI / 2 + 0.1) { anchor = 'end'; }
+                const labelText = labels[i]; const tspan1 = labelText.substring(0, 2); const tspan2 = labelText.substring(2);
+                let firstTspanDy = '';
+                if (Math.abs(angle - (Math.PI / 2)) < 0.1) { firstTspanDy = 'dy="-0.6em"'; }
+                grid += `<text class="radar-labels" x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle"><tspan ${firstTspanDy}>${tspan1}</tspan>${tspan2 ? `<tspan x="${lx}" dy="1.4em">${tspan2}</tspan>` : ''}</text>`;
+            }
+            return `<svg class="radar-svg" viewBox="0 0 ${viewBoxSize} ${viewBoxSize}">${grid}<polygon class="radar-area" points="${points}" style="transform: scale(0); transform-origin: center;" /></svg>`;
+        }
+
+        function showResult() {
+            const totalScore = userAnswers.reduce((a, b) => a + (b || 0), 0);
+            const dimensionScores = { "深度加工": 0, "易受刺激": 0, "共情能力": 0, "感官敏锐": 0 };
+            const dimensionMax = { "深度加工": 0, "易受刺激": 0, "共情能力": 0, "感官敏锐": 0 };
+            const dimensionLabels = { processing: "深度加工", overstimulation: "易受刺激", empathy: "共情能力", subtlety: "感官敏锐" };
+            questions.forEach((q, i) => { const label = dimensionLabels[q.dimension]; dimensionScores[label] += (userAnswers[i] || 1) - 1; dimensionMax[label] += 3; });
+            const radarData = {};
+            for (const key in dimensionScores) { radarData[key] = (dimensionScores[key] / dimensionMax[key]) * 100; }
+
+            let resultData = {};
+            if (totalScore <= 64) { resultData = { title: "坚固磐石型", cardTitle: "深度解读：沉稳厚重的坚固磐石", description: `<div class="sub-section"><h5>你的核心模式：</h5><p>你的高敏感特质不明显，呈现出一种“内在稳定性”和“高心理阈值”的模式。你的神经系统像一块坚固的磐石，能有效过滤掉大部分无关紧要的环境刺激和情绪噪音，让你能保持专注和冷静。你更倾向于依赖逻辑和既有经验来做决策，行动力强，情绪起伏小，是压力环境下的“稳定器”。</p></div><div class="sub-section"><h5>这枚硬币的另一面：</h5><p>这种稳定性是你应对复杂世界的强大优势，让你具备出色的执行力和抗压能力。但硬币的另一面是，你可能因此忽略了一些生活中细微的美好和他人的潜在情感需求。你的世界是清晰、有序的，但也可能因此缺少了一些色彩和温度。</p></div>`, guideTitle: "✨ 你的专属「感知力」拓展策略", guide: `<div class="sub-section"><h5>第一步：刻意练习“感官扫描”</h5><p>每天选择一个五分钟的片段（如喝咖啡时），有意识地关闭“自动驾驶模式”。专注地感受咖啡的香气、温度、杯子的触感、周围的声音。这并非要你变得敏感，而是重新校准你与世界的连接，提升生活品质。</p></div><div class="sub-section"><h5>第二步：扮演“情绪侦探”</h5><p>在与人交谈时，除了听对方“说了什么”，尝试去猜测对方“感受到了什么”。观察他的微表情、语调。这个练习能提升你的共情敏锐度，让你的人际关系更加深入。</p></div>`, finalPrompt: "一个值得深思的问题：如果你的世界增加10%的色彩和温度，最先被点亮的是哪个部分？" };
+            } else if (totalScore <= 88) { resultData = { title: "静谧森林型", cardTitle: "深度解读：自我栖息的静谧森林", description: `<div class="sub-section"><h5>你的核心模式：</h5><p>你具备一定的高敏感特质，但已初步学会了如何与之相处。你的内在世界像一片宁静的森林，既有丰富的生态（深刻的思想和情感），又有天然的秩序和边界。你懂得在向外探索和向内回归之间取得平衡，拥有一个相对稳固的“精神家园”。你享受独处，能从中汲取力量，但也不排斥有意义的深度社交。</p></div><div class="sub-section"><h5>这枚硬币的另一面：</h5><p>这份宁静是你刻意维护的结果，是你智慧的体现。你身上散发着一种沉静、有深度的气质，让人感到安心和信任。你的敏感没有成为负担，而是转化为了对他人的理解和对生活更深刻的洞察力。你是一位天生的观察者和倾听者。</p></div>`, guideTitle: "✨ 你的专属「天赋」运用策略", guide: `<div class="sub-section"><h5>第一步：打造你的“灵感采集区”</h5><p>你的敏感让你能捕捉到常人忽略的细节和灵感。建立一个“灵感采集系统”（可以是备忘录、手账），随时记录下那些触动你的瞬间、对话或想法。这片森林是你独一无二的宝库。</p></div><div class="sub-section"><h5>第二步：进行“选择性共情”</h5><p>你的共情能力是宝贵的资源，但不必对所有人所有事都“开满火力”。有意识地选择你愿意投入情感共鸣的对象和议题，为最重要的人和事保留你最珍贵的能量。</p></div>`, finalPrompt: "一个值得深思的问题：在这片宁静的森林里，你最想孕育出什么样的果实？" };
+            } else if (totalScore <= 112) { resultData = { title: "感知花园型", cardTitle: "深度解读：五感斑斓的感知花园", description: `<div class="sub-section"><h5>你的核心模式：</h5><p>你的高敏感特质较为明显，核心模式是“与世界高频共振”。你的内心像一座精心打理的花园，五彩斑斓，生机勃勃，对阳光、雨露、风的变化都极其敏感。你通过丰富的感官和情感体验来认识世界，生活对你而言充满了细节、色彩和温度。你享受美好，也为丑陋而痛苦；你深刻地共情，也因此容易吸收他人的负面情绪。你的人生体验是浓墨重彩的。</p></div><div class="sub-section"><h5>这枚硬币的另一面：</h5><p>这座花园是你体验深刻幸福的源泉。你拥有常人难以企及的审美能力、共情能力和创造力。你是天生的艺术家、治愈者和生活家。这份与世界深刻连接的能力，是你最独特的天赋，让你能创造出充满灵性的作品，建立充满温情的关系。</p></div>`, guideTitle: "✨ 你的专属「能量园丁」策略", guide: `<div class="sub-section"><h5>第一步：学习“情绪堆肥”</h5><p>当接收到负面情绪时，不要评判或压抑。想象你花园里有一个“情绪堆肥箱”，将这些情绪（悲伤、愤怒）看作是滋养未来的“养料”，允许它们存在、发酵，并相信它们最终会转化为成长的力量。</p></div><div class="sub-section"><h5>第二步：修剪“人际枝蔓”</h5><p>定期审视你的人际关系，识别出那些持续消耗你能量的“有毒枝蔓”。学会温柔而坚定地说“不”，为你花园里的珍贵花朵留出更多阳光和空间。</p></div>`, finalPrompt: "一个值得深思的问题：如果把你的敏感天赋比作一种色彩，你希望用它在人生的画布上画出怎样的图景？" };
+            } else if (totalScore <= 136) { resultData = { title: "共鸣之弦型", cardTitle: "深度解读：与世界共鸣的纤细之弦", description: `<div class="sub-section"><h5>你的核心模式：</h5><p>你的高敏感特质非常突出，核心模式是“无差别地吸收与共振”。你的神经系统像一根绷得很紧的琴弦，外界最微弱的振动都能在你内心引发强烈的共鸣。这让你拥有极强的直觉和同理心，能瞬间“读懂”人与环境的能量场。但由于缺少“减震器”，你也极易被过度刺激和他人情绪所淹没，长期处于“能量赤字”状态，感到疲惫和脆弱。</p></div><div class="sub-section"><h5>这枚硬币的另一面：</h5><p>这根纤细的弦，能奏出世界上最动人的乐章。你拥有成为顶尖疗愈师、艺术家、顾问的潜质。你对人性的深刻理解，对他人痛苦的感同身受，是你最强大的天赋。你不是“太脆弱”，而是拥有一个未经保护的“超强接收器”。</p></div>`, guideTitle: "✨ 你的专属「能量音叉」调校策略", guide: `<div class="sub-section"><h5>第一步：建立“能量场保护罩”</h5><p>每天出门前，花一分钟做一个简单的冥想：想象一个由光组成的、柔软而坚韧的“保护罩”包裹着你。这个简单的心理暗示，能有效减少无意识地吸收外界负能量。</p></div><div class="sub-section"><h5>第二步：创造“感官避难所”</h5><p>为自己打造一个“感官避难所”，可以是一个房间的角落。里面有你喜欢的柔和灯光、舒适的毯子、舒缓的音乐。当你感到被掏空时，回到这里进行15分钟的“感官重置”。</p></div>`, finalPrompt: "一个值得深思的问题：如果让你这根独特的弦只为一个目标而奏鸣，那会是什么？" };
+            } else { resultData = { title: "水晶棱镜型", cardTitle: "深度解读：折射万千光芒的水晶棱镜", description: `<div class="sub-section"><h5>你的核心模式：</h5><p>你的高敏感特质达到了极高的水平，核心模式是“全息式信息处理”。你的内心像一枚精密、纯净的水晶棱镜，几乎没有过滤地接收着来自物质世界和情感世界的海量信息，并将它们折射成一个极其丰富、深刻但也极度复杂的内在宇宙。这让你拥有惊人的洞察力、创造力和灵性深度，但同时也意味着你的神经系统长期处于超负荷运转状态，极易被耗竭。</p></div><div class="sub-section"><h5>这枚硬币的另一面：</h5><p>你不是一个“接收器”，你是一个“转换器”。你是那种能看到事物本质、预见未来趋势、创造出全新范式的人。这份天赋让你成为人群中罕见的“灵魂向导”、思想家和 visionary。你存在的意义，或许不是去适应这个嘈杂的世界，而是用你的洞见去引领它进入一个更细腻、更深刻的维度。</p></div>`, guideTitle: "✨ 你的专属「能量守护」高阶策略", guide: `<div class="sub-section"><h5>第一步：拥抱“结构性独处”</h5><p>你需要将高质量的独处，像吃饭睡觉一样，正式地排入你的日程表。它不是“选项”，而是你操作系统的“必需品”。这不是社交退缩，而是为你这台精密仪器进行必要的校准和维护。</p></div><div class="sub-section"><h5>第二步：设定你的“能量预算”</h5><p>像管理金钱一样管理你的能量。每天早上，设定一个能量总额（比如100单位）。预估每项活动（开会-20，与挚友深谈+10）的消耗和补充。当预算将尽时，坚决地推掉非必要事项。你最需要保护的，就是你的核心能量。</p></div>`, finalPrompt: "一个值得深思的问题：如果你的敏感不是一个需要修复的缺陷，而是一种需要被表达的天赋，你最想创造什么？" }; }
+
+            const resultHTML = `
+                <h1 class="result-title">${resultData.title}</h1>
+                <div class="charts-container">
+                    <div class="chart-card"><h3>总体敏感度指数</h3>${createGaugeChart(totalScore, 160)}</div>
+                    <div class="chart-card"><h3>高敏感特质分析</h3>${createRadarChart(radarData)}</div>
+                </div>
+                <div class="result-card"><h3>${resultData.cardTitle}</h3>${resultData.description}<div class="action-guide"><h4>${resultData.guideTitle}</h4>${resultData.guide}</div><p class="final-prompt">${resultData.finalPrompt}</p></div>
+                <button class="btn" onclick="location.reload()">重新测试</button>`;
+
+            questionScreen.style.display = 'none'; resultScreen.innerHTML = resultHTML; resultScreen.style.display = 'block';
+
+            setTimeout(() => {
+                const minScore = questions.length; const maxScore = questions.length * 4;
+                const percentage = (totalScore - minScore) / (maxScore - minScore);
+                document.querySelector('.gauge-arc').style.strokeDashoffset = (Math.PI * 85) * (1 - percentage);
+                document.querySelector('.radar-area').style.transform = 'scale(1)';
+            }, 100);
+        }
+    </script>
+</body>
+</html>

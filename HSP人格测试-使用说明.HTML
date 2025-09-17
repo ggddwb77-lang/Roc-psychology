@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高敏感天赋使用说明书 - Roc心理</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400&display=swap');
+
+        :root {
+            --bg-color: #F0F8FF; /* AliceBlue */
+            --text-color: #5A768A; /* Soft Steel Blue */
+            --title-color: #4682B4; /* SteelBlue */
+            --primary-color: #87CEEB; /* SkyBlue */
+            --card-bg: #FFFFFF;
+            --border-color: #E0FFFF; /* LightCyan */
+            --font-serif: 'Noto Serif SC', serif;
+            --font-sans: 'Noto Sans SC', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(70, 130, 180, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #F0F8FF, #E6E6FA);
+            border-bottom: 2px solid var(--border-color);
+        }
+        header h1 {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--title-color);
+            margin: 0;
+        }
+        header p {
+            font-size: 16px;
+            margin-top: 15px;
+            margin-bottom: 0;
+        }
+
+        .main-content {
+            padding: 30px 40px 40px 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--title-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        .step-icon {
+            font-size: 32px;
+            margin-right: 20px;
+            margin-top: 5px;
+            opacity: 0.7;
+        }
+        .step-text h3 {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--title-color);
+            margin: 0 0 5px 0;
+        }
+        .step-text p {
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 500;
+            color: white;
+            background: linear-gradient(45deg, var(--primary-color), #6495ED);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(135, 206, 235, 0.5);
+        }
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(135, 206, 235, 0.6);
+        }
+
+        .post-test-guide {
+            background-color: #F0F8FF;
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        .post-test-guide ul {
+            padding-left: 20px;
+            margin: 0;
+            font-size: 15px;
+        }
+        .post-test-guide li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            background-color: #F0F8FF;
+            border-top: 1px solid var(--border-color);
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>欢迎开启您的天赋探索之旅</h1>
+            <p>这是一份写给您的，专属的【高敏感天赋使用说明书】</p>
+        </header>
+
+        <main class="main-content">
+            <section class="section">
+                <h2>亲爱的探索者：</h2>
+                <p>非常感谢您对「Roc心理」的信任。您即将开启的，并非一次冰冷的“测试”，而是一次与自己内心深处最珍贵、最细腻天赋的和解与拥抱。</p>
+                <p>为了让这次探索之旅的体验最佳、结果最精准，我们诚挚地邀请您，在开始前，跟随这份“心灵探索指南”，为自己创造一个充满仪式感的时刻。</p>
+            </section>
+            
+            <section class="section">
+                <h2>在开始前，请为自己准备...</h2>
+                <div class="step">
+                    <div class="step-icon">☕️</div>
+                    <div class="step-text">
+                        <h3>第一步：创造一个「心灵庇护所」</h3>
+                        <p>请为自己留出 <strong>15-20分钟</strong> 不被打扰的独处时间。泡一杯热茶，找一个舒服的角落，将手机调至免打扰模式。这是一个只属于你和自己内心的神圣时刻。</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">❤️</div>
+                    <div class="step-text">
+                        <h3>第二步：相信你的「第一直觉」</h3>
+                        <p>面对问题时，请不要过度分析或试图寻找“正确答案”。最真实、最接近你潜意识的，往往是那个最先冒出来的念头。请全然地相信它，让你的心引领你的选择。</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">📖</div>
+                    <div class="step-text">
+                        <h3>第三步：拥抱一面「非评判的镜子」</h3>
+                        <p>无论最终结果如何，请记住，它不是一个给你“贴标签”的判决书，而是一面帮助你看清自己内在运作模式的镜子。它没有好坏对错，只有“原来我是这样的”这份宝贵的觉察。</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">🌱</div>
+                    <div class="step-text">
+                        <h3>第四步：将报告视为「成长的起点」</h3>
+                        <p>获得报告后，请重点阅读其中的<strong>「天赋养护策略」</strong>。真正的改变，始于将报告中的洞察，转化为生活中的微小行动。这份报告的价值，将在您的实践中绽放。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <p>一切准备就绪，现在，请点击下方按钮，<br>开启您的深度自我探索之旅吧：</p>
+                <a href="[请在这里粘贴您的40题完整版测试HTML文件链接]" class="cta-btn">我准备好了，开始探索</a>
+            </section>
+            
+            <section class="post-test-guide">
+                <h2>完成测试后...</h2>
+                <ul>
+                    <li><strong>截图保存：</strong> 强烈建议您将图表和文字报告完整截图，保存在一个专属的相册中。</li>
+                    <li><strong>定期回顾：</strong> 在一个月后，再次阅读这份报告。您可能会因为生活中的实践，而有全新的感悟和发现。</li>
+                    <li><strong>随时联系：</strong> 如果在阅读报告时有任何困惑，欢迎随时在小红书私信我。我会在24小时内回复。</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>愿你在这份报告中，看见自己的光芒。<br><strong>温暖你的，Roc心理</strong></p>
+        </footer>
+    </div>
+</body>
+</html>
